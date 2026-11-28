@@ -26,6 +26,12 @@
   </header>
 
   <main class="max-w-md mx-auto p-4 space-y-6">
+
+    <!-- Visible Error Box (only shows if something throws or Supabase errors) -->
+    <div x-show="debugMessage" class="bg-red-950/90 border border-red-500/50 text-red-200 rounded-xl p-3 text-xs font-mono break-words">
+      <div class="font-bold text-red-400 mb-1">Error details:</div>
+      <div x-text="debugMessage"></div>
+    </div>
     
     <!-- Active Month Leaderboard -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
@@ -211,7 +217,7 @@
             <button type="button" @click="clearSession()" class="text-[10px] text-slate-400 hover:text-red-400 font-bold underline">Clear List</button>
           </div>
           <div class="bg-slate-900/60 p-2.5 rounded-lg text-xs space-y-1 font-mono text-slate-300 max-h-24 overflow-y-auto">
-            <template x-for="act in sessionActivities" :key="act.label + act.pts + Math.random()">
+            <template x-for="act in sessionActivities">
               <div class="truncate">🔹 <span class="text-slate-100 font-bold" x-text="act.athlete"></span>: +<span x-text="act.pts.toFixed(1)"></span> (<span x-text="act.label"></span>)</div>
             </template>
           </div>
@@ -303,11 +309,4 @@
               <span class="text-[10px] text-indigo-400/80 uppercase tracking-tighter">all-time pts</span>
             </div>
           </div>
-        </template>
-      </div>
-    </section>
-
-    <!-- Overall Monthly League Table (1st=4, 2nd=3, 3rd=2, 4th=1) -->
-    <section class="bg-slate-800 border border-amber-500/20 rounded-2xl p-4 shadow-2xl" x-data="{ showMonths: false }">
-      <div class="flex items-center justify-between mb-1">
-    
+      
