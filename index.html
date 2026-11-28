@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,7 +11,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
-
 <body class="bg-slate-900 text-slate-100 min-h-screen antialiased font-sans pb-12" x-data="fitnessApp()">
 
   <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 px-4 py-3 shadow-md">
@@ -21,16 +19,14 @@
         <h1 class="text-xl font-black tracking-tight text-amber-400">OLD MENS FITNESS CLUB</h1>
         <p class="text-xs text-slate-400" x-text="currentMonthLabel + ' Standings'"></p>
       </div>
-      <button @click="fetchData()" class="p-2 text-slate-400 hover:text-white transition" aria-label="Refresh standings">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.253 8H18" />
-        </svg>
+      <button @click="fetchData()" class="p-2 text-slate-400 hover:text-white transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.253 8H18" /></svg>
       </button>
     </div>
   </header>
 
   <main class="max-w-md mx-auto p-4 space-y-6">
-
+    
     <!-- Active Month Leaderboard -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
       <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-3" x-text="'🏆 ' + currentMonthLabel + ' Leaderboard'"></h2>
@@ -38,8 +34,8 @@
         <template x-for="(score, index) in leaderboard" :key="score.name">
           <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/50 border border-slate-700/50">
             <div class="flex items-center space-x-3">
-              <span class="font-black text-lg w-6 text-center"
-                    :class="index === 0 ? 'text-amber-400' : index === 1 ? 'text-slate-300' : 'text-slate-500'"
+              <span class="font-black text-lg w-6 text-center" 
+                    :class="index === 0 ? 'text-amber-400' : index === 1 ? 'text-slate-300' : 'text-slate-500'" 
                     x-text="index + 1"></span>
               <span class="font-semibold text-slate-200" x-text="score.name"></span>
             </div>
@@ -52,116 +48,11 @@
       </div>
     </section>
 
-    <!-- Cumulative Football-Style League -->
-    <section class="bg-gradient-to-br from-slate-800 to-indigo-950 border border-indigo-500/30 rounded-2xl p-4 shadow-2xl">
-      <div class="flex items-center justify-between mb-2">
-        <div>
-          <h2 class="text-sm font-black tracking-wider text-indigo-300 uppercase">⚽ OMFC Overall League</h2>
-          <p class="text-[10px] text-slate-400 mt-1">Cumulative monthly finishing points</p>
-        </div>
-        <span class="text-2xl">🏆</span>
-      </div>
-
-      <div class="flex flex-wrap gap-2 text-[10px] text-slate-400 mb-3">
-        <span class="bg-slate-900/60 px-2 py-1 rounded">1st = 5 pts</span>
-        <span class="bg-slate-900/60 px-2 py-1 rounded">2nd = 3 pts</span>
-        <span class="bg-slate-900/60 px-2 py-1 rounded">3rd = 2 pts</span>
-        <span class="bg-slate-900/60 px-2 py-1 rounded">4th = 1 pt</span>
-      </div>
-
-      <div class="overflow-x-auto rounded-xl border border-indigo-500/20">
-        <table class="w-full text-xs text-left whitespace-nowrap">
-          <thead class="bg-slate-950/70 text-indigo-300 uppercase text-[10px]">
-            <tr>
-              <th class="px-2 py-3 text-center">Pos</th>
-              <th class="px-2 py-3">Athlete</th>
-              <th class="px-2 py-3 text-center">P</th>
-              <th class="px-2 py-3 text-center">1st</th>
-              <th class="px-2 py-3 text-center">2nd</th>
-              <th class="px-2 py-3 text-center">3rd</th>
-              <th class="px-2 py-3 text-center">4th</th>
-              <th class="px-2 py-3 text-right">Total Score</th>
-              <th class="px-2 py-3 text-right">League Pts</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-indigo-500/10">
-            <template x-for="(player, index) in leagueLeaderboard" :key="player.name">
-              <tr :class="index === 0 ? 'bg-amber-400/10' : 'bg-slate-900/30'">
-                <td class="px-2 py-3 text-center font-black"
-                    :class="index === 0 ? 'text-amber-400' : 'text-slate-400'"
-                    x-text="index + 1"></td>
-                <td class="px-2 py-3 font-bold text-slate-200" x-text="player.name"></td>
-                <td class="px-2 py-3 text-center text-slate-400" x-text="player.played"></td>
-                <td class="px-2 py-3 text-center font-bold text-amber-400" x-text="player.firsts"></td>
-                <td class="px-2 py-3 text-center text-slate-300" x-text="player.seconds"></td>
-                <td class="px-2 py-3 text-center text-amber-700" x-text="player.thirds"></td>
-                <td class="px-2 py-3 text-center text-slate-500" x-text="player.fourths"></td>
-                <td class="px-2 py-3 text-right font-mono text-slate-300" x-text="player.totalScore.toFixed(1)"></td>
-                <td class="px-2 py-3 text-right font-mono font-black text-indigo-300" x-text="player.leagueScore"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="text-[10px] text-slate-500 mt-2">
-        P = months participated. Total Score = all-time workout points. League Pts = cumulative monthly finishing points.
-      </p>
-    </section>
-
-    <!-- Monthly League Archive -->
-    <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h2 class="text-sm font-black tracking-wider text-slate-300 uppercase">📅 Monthly League Archive</h2>
-          <p class="text-[10px] text-slate-500 mt-1">Look back at any recorded month</p>
-        </div>
-      </div>
-
-      <select
-        x-model="selectedMonth"
-        @change="updateSelectedMonth()"
-        class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 text-sm focus:outline-none focus:border-amber-400 mb-4">
-        <template x-for="month in monthOptions" :key="month.key">
-          <option :value="month.key" x-text="month.label"></option>
-        </template>
-      </select>
-
-      <div class="rounded-xl overflow-hidden border border-slate-700">
-        <div class="bg-slate-900 px-3 py-2 flex justify-between items-center">
-          <span class="text-xs font-bold text-amber-400" x-text="selectedMonthLabel"></span>
-          <span class="text-[10px] text-slate-500">Monthly results</span>
-        </div>
-
-        <div class="divide-y divide-slate-700/60">
-          <template x-for="(item, index) in selectedMonthLeaderboard" :key="item.name">
-            <div class="flex items-center justify-between px-3 py-3 bg-slate-800/50">
-              <div class="flex items-center space-x-3">
-                <span class="w-6 text-center font-black"
-                      :class="item.position === 1 ? 'text-amber-400' : item.position === 2 ? 'text-slate-300' : item.position === 3 ? 'text-amber-700' : 'text-slate-500'"
-                      x-text="item.position"></span>
-                <span class="text-sm font-semibold text-slate-200" x-text="item.name"></span>
-              </div>
-              <div class="text-right">
-                <span class="font-mono font-bold text-amber-400" x-text="item.total.toFixed(1)"></span>
-                <span class="block text-[10px] text-slate-500">workout pts</span>
-              </div>
-            </div>
-          </template>
-          <div x-show="selectedMonthLeaderboard.length === 0" class="p-4 text-center text-xs text-slate-500">
-            No workouts recorded for this month.
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Workout Logging Form -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700" x-data="{ open: true }">
       <button @click="open = !open" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-4 rounded-xl flex justify-between items-center transition shadow-lg shadow-amber-500/10">
         <span x-text="open ? 'Close Log Form' : '＋ Log New Workout'"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
       </button>
 
       <form x-show="open" x-collapse @submit.prevent="submitWorkout" class="mt-4 space-y-4 pt-2 border-t border-slate-700/50">
@@ -170,7 +61,7 @@
           <select x-model="form.athlete" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 focus:outline-none focus:border-amber-400 text-slate-200">
             <option value="">-- Select Athlete --</option>
             <template x-for="name in athletes" :key="name">
-              <option :value="name" x-text="name"></option>
+              <option :value="name" x-text="name" :selected="form.athlete === name"></option>
             </template>
           </select>
         </div>
@@ -199,7 +90,7 @@
         </div>
 
         <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-700/50 space-y-3">
-
+          
           <!-- Custom Activity Inputs -->
           <div x-show="form.type === 'custom'" class="space-y-3">
             <div>
@@ -212,17 +103,17 @@
             </div>
           </div>
 
-          <!-- Distance -->
+          <!-- Distance input for Run, Walk/Hike, Row, Cycling, Ebike -->
           <div x-show="['run', 'walk_hike', 'row', 'cycling', 'ebike'].includes(form.type)">
             <label class="block text-xs text-slate-400 mb-1">
-              Distance (KM)
+              Distance (KM) 
               <span x-show="['run', 'walk_hike', 'row'].includes(form.type)" class="text-amber-500/80 text-[10px] lowercase">(Rounds down to nearest 1km)</span>
               <span x-show="['cycling', 'ebike'].includes(form.type)" class="text-amber-500/80 text-[10px] lowercase">(Rounds down to nearest 5km block)</span>
             </label>
             <input type="number" step="0.01" x-model.number="form.distance" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
           </div>
 
-          <!-- Swimming -->
+          <!-- Swimming Meters input -->
           <div x-show="form.type === 'swim'">
             <label class="block text-xs text-slate-400 mb-1">
               Swim Distance (Meters)
@@ -231,13 +122,13 @@
             <input type="number" step="1" x-model.number="form.swim_meters" placeholder="e.g. 750" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
           </div>
 
-          <!-- Elevation -->
+          <!-- Elevation for Run, Walk/Hike, Cycling, Ascent -->
           <div x-show="['run', 'walk_hike', 'cycling', 'ascent'].includes(form.type)">
             <label class="block text-xs text-slate-400 mb-1">Elevation Gain (Meters) <span class="text-amber-500/80 text-[10px] lowercase">(Rounds down to nearest 100m)</span></label>
             <input type="number" step="1" x-model.number="form.elevation" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
           </div>
 
-          <!-- Stepper -->
+          <!-- Stepper Floors -->
           <div x-show="form.type === 'stepper'">
             <label class="block text-xs text-slate-400 mb-1">Floors</label>
             <input type="number" x-model.number="form.floors" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
@@ -252,7 +143,7 @@
             <input type="number" step="1" x-model.number="form.minutes" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
           </div>
 
-          <!-- Climbing Routes -->
+          <!-- Climbing Routes difficulty split -->
           <div x-show="form.type === 'climbing_routes'" class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-xs text-slate-400 mb-1">Easy (1pt)</label>
@@ -268,7 +159,7 @@
             </div>
           </div>
 
-          <!-- Hangboard -->
+          <!-- Hangboard split with multipliers -->
           <div x-show="form.type === 'hangboard'" class="space-y-3">
             <div>
               <label class="block text-xs text-slate-400 mb-1">Total Hangtime (Minutes) <span class="text-amber-500/80 text-[10px] lowercase">(Rounds down to nearest 3m)</span></label>
@@ -284,7 +175,7 @@
             </div>
           </div>
 
-          <!-- Effort Multiplier -->
+          <!-- Perceived Effort Multiplier -->
           <div x-show="form.type !== 'bonus'">
             <label class="block text-xs font-bold text-amber-400/90 uppercase mb-1">Perceived Effort Multiplier</label>
             <select x-model="form.effort_multiplier" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-slate-200 text-sm focus:border-amber-400">
@@ -311,8 +202,8 @@
           🚀 Submit Workout
         </button>
 
-        <!-- WhatsApp Session Share -->
-        <div x-show="sessionActivities.length > 0"
+        <!-- Session Multi-Activity WhatsApp Block -->
+        <div x-show="sessionActivities.length > 0" 
              x-transition:enter="transition ease-out duration-300"
              class="bg-emerald-950/80 border border-emerald-500/40 rounded-xl p-3 mt-4 space-y-3">
           <div class="flex justify-between items-center">
@@ -320,13 +211,12 @@
             <button type="button" @click="clearSession()" class="text-[10px] text-slate-400 hover:text-red-400 font-bold underline">Clear List</button>
           </div>
           <div class="bg-slate-900/60 p-2.5 rounded-lg text-xs space-y-1 font-mono text-slate-300 max-h-24 overflow-y-auto">
-            <template x-for="(act, index) in sessionActivities" :key="index">
+            <template x-for="act in sessionActivities">
               <div class="truncate">🔹 <span class="text-slate-100 font-bold" x-text="act.athlete"></span>: +<span x-text="act.pts.toFixed(1)"></span> (<span x-text="act.label"></span>)</div>
             </template>
           </div>
-          <a :href="'https://api.whatsapp.com/send?text=' + generateMultiShareText()"
+          <a :href="'https://api.whatsapp.com/send?text=' + generateMultiShareText()" 
              target="_blank"
-             rel="noopener noreferrer"
              @click="setTimeout(() => clearSession(), 1000)"
              class="inline-flex w-full items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition shadow-lg space-x-2">
             <span>💬 Share Session to WhatsApp</span>
@@ -336,4 +226,92 @@
     </section>
 
     <!-- Roster Management -->
-    
+    <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700" x-data="{ open: false }">
+      <button @click="open = !open" class="text-xs text-slate-400 font-bold uppercase flex items-center space-x-1">
+        <span>⚙️ Manage Roster / Add Names</span>
+      </button>
+      <div x-show="open" x-collapse class="mt-3 pt-3 border-t border-slate-700/50 flex space-x-2">
+        <input type="text" x-model="newAthleteName" placeholder="New friend's name..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-sm">
+        <button @click="addNewAthlete" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 rounded-lg text-sm transition">Add</button>
+      </div>
+    </section>
+
+    <!-- Recent Activity Feed with Inline Delete -->
+    <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
+      <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-3">⏱️ Recent Activity Feed</h2>
+      <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
+        <template x-for="log in history" :key="log.id">
+          <div class="p-3 bg-slate-900 rounded-xl border border-slate-700/60 text-sm flex justify-between items-start space-x-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start mb-1">
+                <span class="font-bold text-slate-200 truncate" x-text="log.athlete"></span>
+                <span class="font-mono text-xs font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full whitespace-nowrap" x-text="'+' + Number(log.points).toFixed(1)"></span>
+              </div>
+              <p class="text-slate-400 text-xs">
+                <span class="text-slate-300 font-semibold" x-text="formatActivityLabel(log.activity_type)"></span>: 
+                <span x-text="log.details"></span>
+              </p>
+            </div>
+            
+            <!-- Inline Target Delete Mechanism -->
+            <div x-data="{ confirming: false }" class="flex flex-col items-end justify-center self-center pl-1">
+              <button x-show="!confirming" @click="confirming = true" type="button" class="text-xs text-slate-500 hover:text-red-400 p-1 font-medium transition">
+                🗑️
+              </button>
+              <div x-show="confirming" class="flex flex-col items-center bg-slate-800 border border-red-500/30 rounded-lg p-1.5 space-y-1 shadow-lg z-10">
+                <span class="text-[9px] text-red-400 font-bold whitespace-nowrap px-1">Are you sure?</span>
+                <div class="flex space-x-1.5">
+                  <button type="button" @click="deleteWorkout(log.id)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] px-2 py-0.5 rounded">Yes</button>
+                  <button type="button" @click="confirming = false" class="bg-slate-700 hover:bg-slate-600 text-slate-300 text-[10px] px-1.5 py-0.5 rounded">No</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Last Month's Historical Totals -->
+    <section class="bg-slate-800 border border-slate-700/80 rounded-2xl p-4 shadow-xl">
+      <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-3" x-text="'📅 ' + lastMonthLabel + ' Historical Totals'"></h2>
+      <div class="grid grid-cols-2 gap-2">
+        <template x-for="item in lastMonthLeaderboard" :key="item.name">
+          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
+            <span class="text-xs font-medium text-slate-300 truncate pr-1" x-text="item.name"></span>
+            <span class="font-mono text-sm font-bold text-slate-400" x-text="item.total.toFixed(1) + ' pts'"></span>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Ultimate Leaderboard Running Totals -->
+    <section class="bg-gradient-to-br from-slate-800 to-indigo-950 border border-indigo-500/20 rounded-2xl p-4 shadow-2xl">
+      <div class="flex items-center space-x-1.5 mb-3">
+        <span class="text-base">🌌</span>
+        <h2 class="text-sm font-black tracking-wider text-indigo-300 uppercase">Ultimate Running Leaderboard</h2>
+      </div>
+      <div class="space-y-2">
+        <template x-for="(score, index) in ultimateLeaderboard" :key="score.name">
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/40 border border-indigo-500/10">
+            <div class="flex items-center space-x-2.5">
+              <span class="font-mono text-xs font-black text-indigo-400 w-4 text-center" x-text="'#' + (index + 1)"></span>
+              <span class="font-bold text-slate-200 text-sm" x-text="score.name"></span>
+            </div>
+            <div class="text-right">
+              <span class="font-mono font-black text-indigo-300 text-base" x-text="score.total.toFixed(1)"></span>
+              <span class="text-[10px] text-indigo-400/80 uppercase tracking-tighter">all-time pts</span>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://lrrinawuzhfgqmyahcpd.supabase.co"; 
+    const SUPABASE_ANON_KEY = "sb_publishable_v0BTPir6r5pY4jvdm2KvaA_PTMTQUmP";
+
+    let supabaseClient = null;
+    if (SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.include
