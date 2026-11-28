@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -19,13 +19,19 @@
         <h1 class="text-xl font-black tracking-tight text-amber-400">OLD MENS FITNESS CLUB</h1>
         <p class="text-xs text-slate-400" x-text="currentMonthLabel + ' Standings'"></p>
       </div>
-      <button @click="fetchData()" class="p-2 text-slate-400 hover:text-white transition">
+      <button @click="fetchData()" type="button" class="p-2 text-slate-400 hover:text-white transition" title="Refresh scores">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.253 8H18" /></svg>
       </button>
     </div>
   </header>
 
   <main class="max-w-md mx-auto p-4 space-y-6">
+
+    <!-- Connection / Sync Status Alert -->
+    <div x-show="syncError" x-cloak class="bg-red-950/80 border border-red-500/50 text-red-200 rounded-2xl p-3.5 text-xs space-y-1">
+      <div class="font-bold uppercase tracking-wider text-red-400">⚠️ Supabase Sync Issue</div>
+      <p x-text="syncError"></p>
+    </div>
     
     <!-- Active Month Leaderboard -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
@@ -50,7 +56,7 @@
 
     <!-- Workout Logging Form -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700" x-data="{ open: true }">
-      <button @click="open = !open" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-4 rounded-xl flex justify-between items-center transition shadow-lg shadow-amber-500/10">
+      <button @click="open = !open" type="button" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-4 rounded-xl flex justify-between items-center transition shadow-lg shadow-amber-500/10">
         <span x-text="open ? 'Close Log Form' : '＋ Log New Workout'"></span>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
       </button>
@@ -211,7 +217,7 @@
             <button type="button" @click="clearSession()" class="text-[10px] text-slate-400 hover:text-red-400 font-bold underline">Clear List</button>
           </div>
           <div class="bg-slate-900/60 p-2.5 rounded-lg text-xs space-y-1 font-mono text-slate-300 max-h-24 overflow-y-auto">
-            <template x-for="act in sessionActivities">
+            <template x-for="(act, idx) in sessionActivities" :key="idx">
               <div class="truncate">🔹 <span class="text-slate-100 font-bold" x-text="act.athlete"></span>: +<span x-text="act.pts.toFixed(1)"></span> (<span x-text="act.label"></span>)</div>
             </template>
           </div>
@@ -227,7 +233,7 @@
 
     <!-- Roster Management -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700" x-data="{ open: false }">
-      <button @click="open = !open" class="text-xs text-slate-400 font-bold uppercase flex items-center space-x-1">
+      <button @click="open = !open" type="button" class="text-xs text-slate-400 font-bold uppercase flex items-center space-x-1">
         <span>⚙️ Manage Roster / Add Names</span>
       </button>
       <div x-show="open" x-collapse class="mt-3 pt-3 border-t border-slate-700/50 flex space-x-2">
@@ -238,18 +244,26 @@
 
     <!-- Recent Activity Feed with Inline Delete -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
-      <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-3">⏱️ Recent Activity Feed</h2>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase">⏱️ Recent Activity Feed</h2>
+        <span class="text-[11px] font-mono text-slate-400" x-text="history.length + ' logged'"></span>
+      </div>
       <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
-        <template x-for="log in history" :key="log.id">
+        <template x-if="history.length === 0">
+          <p class="text-xs text-slate-400 bg-slate-900/60 rounded-xl p-3 border border-slate-800">
+            No workouts found in the feed yet.
+          </p>
+        </template>
+        <template x-for="(log, idx) in history" :key="log.id || idx">
           <div class="p-3 bg-slate-900 rounded-xl border border-slate-700/60 text-sm flex justify-between items-start space-x-2">
             <div class="flex-1 min-w-0">
               <div class="flex justify-between items-start mb-1">
                 <span class="font-bold text-slate-200 truncate" x-text="log.athlete"></span>
-                <span class="font-mono text-xs font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full whitespace-nowrap" x-text="'+' + Number(log.points).toFixed(1)"></span>
+                <span class="font-mono text-xs font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full whitespace-nowrap" x-text="'+' + (parseFloat(log.points) || 0).toFixed(1)"></span>
               </div>
               <p class="text-slate-400 text-xs">
                 <span class="text-slate-300 font-semibold" x-text="formatActivityLabel(log.activity_type)"></span>: 
-                <span x-text="log.details"></span>
+                <span x-text="log.details || ''"></span>
               </p>
             </div>
             
@@ -295,23 +309,4 @@
         <template x-for="(score, index) in ultimateLeaderboard" :key="score.name">
           <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/40 border border-indigo-500/10">
             <div class="flex items-center space-x-2.5">
-              <span class="font-mono text-xs font-black text-indigo-400 w-4 text-center" x-text="'#' + (index + 1)"></span>
-              <span class="font-bold text-slate-200 text-sm" x-text="score.name"></span>
-            </div>
-            <div class="text-right">
-              <span class="font-mono font-black text-indigo-300 text-base" x-text="score.total.toFixed(1)"></span>
-              <span class="text-[10px] text-indigo-400/80 uppercase tracking-tighter">all-time pts</span>
-            </div>
-          </div>
-        </template>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    const SUPABASE_URL = "https://lrrinawuzhfgqmyahcpd.supabase.co"; 
-    const SUPABASE_ANON_KEY = "sb_publishable_v0BTPir6r5pY4jvdm2KvaA_PTMTQUmP";
-
-    let supabaseClient = null;
-    if (SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.include
+              <span class="font-mono text-xs font-black text-indigo-400 w-4 text-
