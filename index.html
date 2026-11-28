@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -307,8 +307,11 @@
       </div>
     </section>
 
-    <!-- Overall Monthly League Table (1st=4, 2nd=3, 3rd=2, 4th=1) -->
-    <section class="bg-slate-800 border border-amber-500/20 rounded-2xl p-4 shadow-2xl" x-data="{ showMonths: false }">
-      <div class="flex items-center justify-between mb-1">
-        <div class="flex items-center space-x-1.5">
-          <span class="text-base">🏅<
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://lrrinawuzhfgqmyahcpd.supabase.co"; 
+    const SUPABASE_ANON_KEY = "sb_publishable_v0BTPir6r5pY4jvdm2KvaA_PTMTQUmP";
+
+    let supabaseClient = null;
+    if (SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.include
