@@ -48,50 +48,6 @@
       </div>
     </section>
 
-    <!-- Season League Table -->
-    <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
-      <div class="flex justify-between items-center mb-3">
-        <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase">🏅 League Table</h2>
-        <span class="text-[10px] font-semibold text-slate-400 bg-slate-900 px-2 py-0.5 rounded-full border border-slate-700" x-text="completedMonthsCount + ' Completed Mos'"></span>
-      </div>
-      
-      <div class="overflow-x-auto -mx-1">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-slate-700 text-[10px] font-bold uppercase text-slate-400 tracking-wider">
-              <th class="py-2 pl-2 pr-1 w-6">#</th>
-              <th class="py-2 px-1">Athlete</th>
-              <th class="py-2 px-1.5 text-center" title="1st Place Finishes (4 pts)">1st</th>
-              <th class="py-2 px-1.5 text-center" title="2nd Place Finishes (3 pts)">2nd</th>
-              <th class="py-2 px-1.5 text-center" title="3rd Place Finishes (2 pts)">3rd</th>
-              <th class="py-2 px-1.5 text-center" title="4th Place Finishes (1 pt)">4th</th>
-              <th class="py-2 px-1.5 text-right" title="Total Workout Points (Tie-breaker)">WP</th>
-              <th class="py-2 pl-1.5 pr-2 text-right text-amber-400" title="League Points">Pts</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-700/50 text-xs">
-            <template x-for="(row, idx) in leagueTable" :key="row.name">
-              <tr class="hover:bg-slate-700/30 transition"
-                  :class="idx === 0 ? 'border-l-2 border-l-amber-400 bg-amber-400/5' : idx === leagueTable.length - 1 && leagueTable.length > 1 ? 'border-l-2 border-l-red-500/70' : 'border-l-2 border-l-transparent'">
-                <td class="py-2.5 pl-2 pr-1 font-mono font-bold text-slate-400" x-text="idx + 1"></td>
-                <td class="py-2.5 px-1 font-bold text-slate-200 truncate max-w-[95px]" x-text="row.name"></td>
-                <td class="py-2.5 px-1.5 text-center font-mono text-amber-400/90 font-semibold" x-text="row.first"></td>
-                <td class="py-2.5 px-1.5 text-center font-mono text-slate-300" x-text="row.second"></td>
-                <td class="py-2.5 px-1.5 text-center font-mono text-amber-700" x-text="row.third"></td>
-                <td class="py-2.5 px-1.5 text-center font-mono text-slate-400" x-text="row.fourth"></td>
-                <td class="py-2.5 px-1.5 text-right font-mono text-[11px] text-slate-400" x-text="Math.round(row.workoutPoints)"></td>
-                <td class="py-2.5 pl-1.5 pr-2 text-right font-mono font-black text-sm text-amber-400" x-text="row.leaguePoints"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
-      <div class="mt-2.5 pt-2 border-t border-slate-700/50 flex justify-between items-center text-[10px] text-slate-500">
-        <span>Monthly Pts: 1st=4, 2nd=3, 3rd=2, 4th=1</span>
-        <span>WP = Tie-breaker</span>
-      </div>
-    </section>
-
     <!-- Workout Logging Form -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700" x-data="{ open: true }">
       <button @click="open = !open" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-4 rounded-xl flex justify-between items-center transition shadow-lg shadow-amber-500/10">
@@ -280,6 +236,87 @@
       </div>
     </section>
 
+    <!-- Season League Table -->
+    <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase">🏅 League Table</h2>
+        <span class="text-[10px] font-semibold text-slate-400 bg-slate-900 px-2 py-0.5 rounded-full border border-slate-700" x-text="completedMonthsCount + ' Completed Mos'"></span>
+      </div>
+      
+      <div class="overflow-x-auto -mx-1">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-[10px] font-bold uppercase text-slate-400 tracking-wider">
+              <th class="py-2 pl-2 pr-1 w-6">#</th>
+              <th class="py-2 px-1">Athlete</th>
+              <th class="py-2 px-1.5 text-center" title="1st Place Finishes (4 pts)">1st</th>
+              <th class="py-2 px-1.5 text-center" title="2nd Place Finishes (3 pts)">2nd</th>
+              <th class="py-2 px-1.5 text-center" title="3rd Place Finishes (2 pts)">3rd</th>
+              <th class="py-2 px-1.5 text-center" title="4th Place Finishes (1 pt)">4th</th>
+              <th class="py-2 px-1.5 text-right" title="Total Workout Points (Tie-breaker)">WP</th>
+              <th class="py-2 pl-1.5 pr-2 text-right text-amber-400" title="League Points">Pts</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-700/50 text-xs">
+            <template x-for="(row, idx) in leagueTable" :key="row.name">
+              <tr class="hover:bg-slate-700/30 transition"
+                  :class="idx === 0 ? 'border-l-2 border-l-amber-400 bg-amber-400/5' : idx === leagueTable.length - 1 && leagueTable.length > 1 ? 'border-l-2 border-l-red-500/70' : 'border-l-2 border-l-transparent'">
+                <td class="py-2.5 pl-2 pr-1 font-mono font-bold text-slate-400" x-text="idx + 1"></td>
+                <td class="py-2.5 px-1 font-bold text-slate-200 truncate max-w-[95px]" x-text="row.name"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-amber-400/90 font-semibold" x-text="row.first"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-slate-300" x-text="row.second"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-amber-700" x-text="row.third"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-slate-400" x-text="row.fourth"></td>
+                <td class="py-2.5 px-1.5 text-right font-mono text-[11px] text-slate-400" x-text="Math.round(row.workoutPoints)"></td>
+                <td class="py-2.5 pl-1.5 pr-2 text-right font-mono font-black text-sm text-amber-400" x-text="row.leaguePoints"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-700/50 flex justify-between items-center text-[10px] text-slate-500">
+        <span>Monthly Pts: 1st=4, 2nd=3, 3rd=2, 4th=1</span>
+        <span>WP = Tie-breaker</span>
+      </div>
+    </section>
+
+    <!-- Previous Months Results -->
+    <section class="bg-slate-800 border border-slate-700/80 rounded-2xl p-4 shadow-xl">
+      <div class="flex justify-between items-center mb-3 gap-2">
+        <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase whitespace-nowrap">📅 Previous Months</h2>
+        <select x-show="pastMonthOptions.length > 0" 
+                x-model="selectedPastMonth" 
+                class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-400 focus:outline-none focus:border-amber-400">
+          <template x-for="m in pastMonthOptions" :key="m.key">
+            <option :value="m.key" x-text="m.label"></option>
+          </template>
+        </select>
+      </div>
+
+      <div x-show="pastMonthOptions.length === 0" class="text-xs text-slate-500 italic py-2">
+        No completed past months recorded yet.
+      </div>
+
+      <div x-show="pastMonthOptions.length > 0" class="space-y-2">
+        <template x-for="item in selectedMonthStandings" :key="item.name">
+          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
+            <div class="flex items-center space-x-2.5">
+              <span class="font-mono text-xs font-black w-5 text-center"
+                    :class="item.rank === 1 ? 'text-amber-400' : item.rank === 2 ? 'text-slate-300' : item.rank === 3 ? 'text-amber-700' : 'text-slate-500'"
+                    x-text="item.rank === 1 ? '🥇' : item.rank === 2 ? '🥈' : item.rank === 3 ? '🥉' : '#' + item.rank"></span>
+              <span class="text-xs font-bold text-slate-200" x-text="item.name"></span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="font-mono text-xs font-bold text-slate-300" x-text="item.total.toFixed(1) + ' pts'"></span>
+              <span x-show="item.leaguePts > 0" 
+                    class="text-[10px] font-mono font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-1.5 py-0.5 rounded"
+                    x-text="'+' + item.leaguePts + ' LP'"></span>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
     <!-- Recent Activity Feed with Inline Delete -->
     <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
       <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-3">⏱️ Recent Activity Feed</h2>
@@ -311,19 +348,6 @@
               </div>
             </div>
 
-          </div>
-        </template>
-      </div>
-    </section>
-
-    <!-- Last Month's Historical Totals -->
-    <section class="bg-slate-800 border border-slate-700/80 rounded-2xl p-4 shadow-xl">
-      <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-3" x-text="'📅 ' + lastMonthLabel + ' Historical Totals'"></h2>
-      <div class="grid grid-cols-2 gap-2">
-        <template x-for="item in lastMonthLeaderboard" :key="item.name">
-          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-2.5 flex justify-between items-center">
-            <span class="text-xs font-medium text-slate-300 truncate pr-1" x-text="item.name"></span>
-            <span class="font-mono text-sm font-bold text-slate-400" x-text="item.total.toFixed(1) + ' pts'"></span>
           </div>
         </template>
       </div>
@@ -367,14 +391,15 @@
         athletes: ['Butters', 'JK', 'Marcus', 'Pete'],
         newAthleteName: '',
         leaderboard: [],
-        lastMonthLeaderboard: [],
         ultimateLeaderboard: [],
         leagueTable: [],
         completedMonthsCount: 0,
+        pastMonthResults: {},
+        pastMonthOptions: [],
+        selectedPastMonth: '',
         history: [],
         sessionActivities: [], 
         currentMonthLabel: '',
-        lastMonthLabel: '',
         form: {
           athlete: '', 
           type: 'run',
@@ -394,6 +419,13 @@
           notes: ''
         },
 
+        get selectedMonthStandings() {
+          if (!this.selectedPastMonth || !this.pastMonthResults[this.selectedPastMonth]) {
+            return [];
+          }
+          return this.pastMonthResults[this.selectedPastMonth];
+        },
+
         init() {
           this.setCalendarLabels();
           if (!supabaseClient) {
@@ -407,14 +439,13 @@
           const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
           const now = new Date();
           this.currentMonthLabel = months[now.getMonth()] + " " + now.getFullYear();
-          
-          let lastMonthIdx = now.getMonth() - 1;
-          let lastMonthYear = now.getFullYear();
-          if (lastMonthIdx < 0) {
-            lastMonthIdx = 11;
-            lastMonthYear -= 1;
-          }
-          this.lastMonthLabel = months[lastMonthIdx] + " " + lastMonthYear;
+        },
+
+        formatMonthKeyLabel(monthKey) {
+          const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+          const [yearStr, monthStr] = monthKey.split('-');
+          const monthIdx = parseInt(monthStr, 10) - 1;
+          return `${months[monthIdx]} ${yearStr}`;
         },
 
         addNewAthlete() {
@@ -494,21 +525,12 @@
           const currentMonth = now.getMonth();
           const currentMonthKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
 
-          let lastMonthIdx = currentMonth - 1;
-          let lastMonthYear = currentYear;
-          if (lastMonthIdx < 0) {
-            lastMonthIdx = 11;
-            lastMonthYear -= 1;
-          }
-
           let activeMonthTotals = {};
-          let historicalMonthTotals = {};
           let allTimeTotals = {};
           let monthlyBuckets = {};
 
           this.athletes.forEach(a => {
             activeMonthTotals[a] = 0;
-            historicalMonthTotals[a] = 0;
             allTimeTotals[a] = 0;
           });
           
@@ -528,12 +550,7 @@
               activeMonthTotals[log.athlete] = (activeMonthTotals[log.athlete] || 0) + pointsVal;
             }
 
-            // Last month
-            if (logYear === lastMonthYear && logMonth === lastMonthIdx) {
-              historicalMonthTotals[log.athlete] = (historicalMonthTotals[log.athlete] || 0) + pointsVal;
-            }
-
-            // Completed past months for League Table standings
+            // Completed past months for League Table & Previous Months viewer
             if (monthKey < currentMonthKey && log.activity_type !== 'Historical Carryover') {
               if (!monthlyBuckets[monthKey]) {
                 monthlyBuckets[monthKey] = {};
@@ -543,7 +560,7 @@
             }
           });
 
-          // Build League Table stats
+          // Build League Table stats & Previous Months breakdown
           let tableStats = {};
           this.athletes.forEach(a => {
             tableStats[a] = {
@@ -557,11 +574,14 @@
             };
           });
 
-          const completedMonths = Object.keys(monthlyBuckets);
+          // Sort completed months newest first
+          const completedMonths = Object.keys(monthlyBuckets).sort((a, b) => b.localeCompare(a));
           this.completedMonthsCount = completedMonths.length;
 
           // Points awarded per monthly rank: 1st = 4, 2nd = 3, 3rd = 2, 4th = 1
           const rankPoints = [4, 3, 2, 1];
+          let builtPastResults = {};
+          let builtPastOptions = [];
 
           completedMonths.forEach(mKey => {
             const monthScores = Object.keys(monthlyBuckets[mKey])
@@ -569,22 +589,44 @@
               .sort((a, b) => b.total - a.total);
 
             if (monthScores.length > 0 && monthScores[0].total > 0) {
-              monthScores.forEach((entry, index) => {
+              builtPastOptions.push({
+                key: mKey,
+                label: this.formatMonthKeyLabel(mKey)
+              });
+
+              builtPastResults[mKey] = monthScores.map((entry, index) => {
                 let effectiveRank = index;
                 if (index > 0 && entry.total === monthScores[index - 1].total) {
                   effectiveRank = monthScores.findIndex(e => e.total === entry.total);
                 }
 
-                if (effectiveRank < 4 && tableStats[entry.name]) {
-                  tableStats[entry.name].leaguePoints += rankPoints[effectiveRank];
-                  if (effectiveRank === 0) tableStats[entry.name].first += 1;
-                  if (effectiveRank === 1) tableStats[entry.name].second += 1;
-                  if (effectiveRank === 2) tableStats[entry.name].third += 1;
-                  if (effectiveRank === 3) tableStats[entry.name].fourth += 1;
+                let awardedPts = 0;
+                if (effectiveRank < 4 && entry.total > 0) {
+                  awardedPts = rankPoints[effectiveRank];
+                  if (tableStats[entry.name]) {
+                    tableStats[entry.name].leaguePoints += awardedPts;
+                    if (effectiveRank === 0) tableStats[entry.name].first += 1;
+                    if (effectiveRank === 1) tableStats[entry.name].second += 1;
+                    if (effectiveRank === 2) tableStats[entry.name].third += 1;
+                    if (effectiveRank === 3) tableStats[entry.name].fourth += 1;
+                  }
                 }
+
+                return {
+                  name: entry.name,
+                  total: entry.total,
+                  rank: effectiveRank + 1,
+                  leaguePts: awardedPts
+                };
               });
             }
           });
+
+          this.pastMonthResults = builtPastResults;
+          this.pastMonthOptions = builtPastOptions;
+          if (!this.selectedPastMonth || !builtPastResults[this.selectedPastMonth]) {
+            this.selectedPastMonth = builtPastOptions.length > 0 ? builtPastOptions[0].key : '';
+          }
 
           // Sort League Table: 1. League Pts, 2. 1st Places, 3. Total Workout Points (Tie-breaker)
           this.leagueTable = Object.values(tableStats).sort((a, b) => {
@@ -596,11 +638,6 @@
           this.leaderboard = Object.keys(activeMonthTotals).map(name => ({
             name: name,
             total: activeMonthTotals[name]
-          })).sort((a, b) => b.total - a.total);
-
-          this.lastMonthLeaderboard = Object.keys(historicalMonthTotals).map(name => ({
-            name: name,
-            total: historicalMonthTotals[name]
           })).sort((a, b) => b.total - a.total);
 
           this.ultimateLeaderboard = Object.keys(allTimeTotals).map(name => ({
