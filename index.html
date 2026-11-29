@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -45,6 +45,50 @@
             </div>
           </div>
         </template>
+      </div>
+    </section>
+
+    <!-- Season League Table -->
+    <section class="bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-sm font-bold tracking-wider text-slate-400 uppercase">🏅 League Table</h2>
+        <span class="text-[10px] font-semibold text-slate-400 bg-slate-900 px-2 py-0.5 rounded-full border border-slate-700" x-text="completedMonthsCount + ' Completed Mos'"></span>
+      </div>
+      
+      <div class="overflow-x-auto -mx-1">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-[10px] font-bold uppercase text-slate-400 tracking-wider">
+              <th class="py-2 pl-2 pr-1 w-6">#</th>
+              <th class="py-2 px-1">Athlete</th>
+              <th class="py-2 px-1.5 text-center" title="1st Place Finishes (4 pts)">1st</th>
+              <th class="py-2 px-1.5 text-center" title="2nd Place Finishes (3 pts)">2nd</th>
+              <th class="py-2 px-1.5 text-center" title="3rd Place Finishes (2 pts)">3rd</th>
+              <th class="py-2 px-1.5 text-center" title="4th Place Finishes (1 pt)">4th</th>
+              <th class="py-2 px-1.5 text-right" title="Total Workout Points (Tie-breaker)">WP</th>
+              <th class="py-2 pl-1.5 pr-2 text-right text-amber-400" title="League Points">Pts</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-700/50 text-xs">
+            <template x-for="(row, idx) in leagueTable" :key="row.name">
+              <tr class="hover:bg-slate-700/30 transition"
+                  :class="idx === 0 ? 'border-l-2 border-l-amber-400 bg-amber-400/5' : idx === leagueTable.length - 1 && leagueTable.length > 1 ? 'border-l-2 border-l-red-500/70' : 'border-l-2 border-l-transparent'">
+                <td class="py-2.5 pl-2 pr-1 font-mono font-bold text-slate-400" x-text="idx + 1"></td>
+                <td class="py-2.5 px-1 font-bold text-slate-200 truncate max-w-[95px]" x-text="row.name"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-amber-400/90 font-semibold" x-text="row.first"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-slate-300" x-text="row.second"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-amber-700" x-text="row.third"></td>
+                <td class="py-2.5 px-1.5 text-center font-mono text-slate-400" x-text="row.fourth"></td>
+                <td class="py-2.5 px-1.5 text-right font-mono text-[11px] text-slate-400" x-text="Math.round(row.workoutPoints)"></td>
+                <td class="py-2.5 pl-1.5 pr-2 text-right font-mono font-black text-sm text-amber-400" x-text="row.leaguePoints"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-slate-700/50 flex justify-between items-center text-[10px] text-slate-500">
+        <span>Monthly Pts: 1st=4, 2nd=3, 3rd=2, 4th=1</span>
+        <span>WP = Tie-breaker</span>
       </div>
     </section>
 
@@ -325,6 +369,8 @@
         leaderboard: [],
         lastMonthLeaderboard: [],
         ultimateLeaderboard: [],
+        leagueTable: [],
+        completedMonthsCount: 0,
         history: [],
         sessionActivities: [], 
         currentMonthLabel: '',
@@ -446,6 +492,7 @@
           const now = new Date();
           const currentYear = now.getFullYear();
           const currentMonth = now.getMonth();
+          const currentMonthKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
 
           let lastMonthIdx = currentMonth - 1;
           let lastMonthYear = currentYear;
@@ -457,6 +504,7 @@
           let activeMonthTotals = {};
           let historicalMonthTotals = {};
           let allTimeTotals = {};
+          let monthlyBuckets = {};
 
           this.athletes.forEach(a => {
             activeMonthTotals[a] = 0;
@@ -469,29 +517,80 @@
             const logDate = new Date(log.created_at || new Date());
             const logYear = logDate.getFullYear();
             const logMonth = logDate.getMonth();
+            const monthKey = `${logYear}-${String(logMonth + 1).padStart(2, '0')}`;
             const pointsVal = parseFloat(log.points) || 0;
 
-            if (allTimeTotals[log.athlete] !== undefined) {
-              allTimeTotals[log.athlete] += pointsVal;
-            } else {
-              allTimeTotals[log.athlete] = pointsVal;
-            }
+            // All-time workout points
+            allTimeTotals[log.athlete] = (allTimeTotals[log.athlete] || 0) + pointsVal;
 
+            // Active month
             if (logYear === currentYear && logMonth === currentMonth) {
-              if (activeMonthTotals[log.athlete] !== undefined) {
-                activeMonthTotals[log.athlete] += pointsVal;
-              } else {
-                activeMonthTotals[log.athlete] = pointsVal;
-              }
+              activeMonthTotals[log.athlete] = (activeMonthTotals[log.athlete] || 0) + pointsVal;
             }
 
+            // Last month
             if (logYear === lastMonthYear && logMonth === lastMonthIdx) {
-              if (historicalMonthTotals[log.athlete] !== undefined) {
-                historicalMonthTotals[log.athlete] += pointsVal;
-              } else {
-                historicalMonthTotals[log.athlete] = pointsVal;
-              }
+              historicalMonthTotals[log.athlete] = (historicalMonthTotals[log.athlete] || 0) + pointsVal;
             }
+
+            // Completed past months for League Table standings
+            if (monthKey < currentMonthKey && log.activity_type !== 'Historical Carryover') {
+              if (!monthlyBuckets[monthKey]) {
+                monthlyBuckets[monthKey] = {};
+                this.athletes.forEach(a => monthlyBuckets[monthKey][a] = 0);
+              }
+              monthlyBuckets[monthKey][log.athlete] = (monthlyBuckets[monthKey][log.athlete] || 0) + pointsVal;
+            }
+          });
+
+          // Build League Table stats
+          let tableStats = {};
+          this.athletes.forEach(a => {
+            tableStats[a] = {
+              name: a,
+              first: 0,
+              second: 0,
+              third: 0,
+              fourth: 0,
+              leaguePoints: 0,
+              workoutPoints: allTimeTotals[a] || 0
+            };
+          });
+
+          const completedMonths = Object.keys(monthlyBuckets);
+          this.completedMonthsCount = completedMonths.length;
+
+          // Points awarded per monthly rank: 1st = 4, 2nd = 3, 3rd = 2, 4th = 1
+          const rankPoints = [4, 3, 2, 1];
+
+          completedMonths.forEach(mKey => {
+            const monthScores = Object.keys(monthlyBuckets[mKey])
+              .map(name => ({ name, total: monthlyBuckets[mKey][name] }))
+              .sort((a, b) => b.total - a.total);
+
+            if (monthScores.length > 0 && monthScores[0].total > 0) {
+              monthScores.forEach((entry, index) => {
+                let effectiveRank = index;
+                if (index > 0 && entry.total === monthScores[index - 1].total) {
+                  effectiveRank = monthScores.findIndex(e => e.total === entry.total);
+                }
+
+                if (effectiveRank < 4 && tableStats[entry.name]) {
+                  tableStats[entry.name].leaguePoints += rankPoints[effectiveRank];
+                  if (effectiveRank === 0) tableStats[entry.name].first += 1;
+                  if (effectiveRank === 1) tableStats[entry.name].second += 1;
+                  if (effectiveRank === 2) tableStats[entry.name].third += 1;
+                  if (effectiveRank === 3) tableStats[entry.name].fourth += 1;
+                }
+              });
+            }
+          });
+
+          // Sort League Table: 1. League Pts, 2. 1st Places, 3. Total Workout Points (Tie-breaker)
+          this.leagueTable = Object.values(tableStats).sort((a, b) => {
+            if (b.leaguePoints !== a.leaguePoints) return b.leaguePoints - a.leaguePoints;
+            if (b.first !== a.first) return b.first - a.first;
+            return b.workoutPoints - a.workoutPoints;
           });
 
           this.leaderboard = Object.keys(activeMonthTotals).map(name => ({
@@ -737,7 +836,6 @@
         }
       }
     }
-    test
   </script>
 </body>
 </html>
